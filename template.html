@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FAF8F4">
+<title>Josy Cafe — Kiwi Brunch &amp; Vietnamese Fusion in Grey Lynn, Auckland</title>
+<meta name="description" content="Josy Cafe, 135 Williamson Avenue, Grey Lynn. Neighbourhood favourite for flat whites, all-day Kiwi brunch and Vietnamese fusion lunches. Dog-friendly outdoor seating. Open daily until 4:30 PM.">
+<meta property="og:title" content="Josy Cafe — Grey Lynn, Auckland">
+<meta property="og:description" content="Great coffee, Kiwi brunch &amp; Vietnamese soul on Williamson Avenue. Dog-friendly. Open daily until 4:30 PM.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          oat: '#FAF8F4',
+          sage: '#EBF0EC',
+          espresso: '#1E1B18',
+          tile: '#2B5B6C',
+          fern: '#3A5A40',
+          amber: '#C87D4B',
+        },
+        fontFamily: {
+          serif: ['Fraunces', 'Georgia', 'serif'],
+          sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        },
+        screens: { xs: '400px', '3xl': '1920px' },
+      },
+    },
+  };
+</script>
+
+<style>
+  /* ---------- Base & layout protection ---------- */
+  html {
+    /* Fluid root: 16px on phones, grows gently up to 20px on 4K so the whole layout scales */
+    font-size: clamp(16px, 0.42vw + 11px, 20px);
+    -webkit-text-size-adjust: 100%;
+  }
+  html, body { overflow-x: hidden; overflow-x: clip; max-width: 100%; }
+  body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background:#FAF8F4; color:#1E1B18; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+  img, svg, video { max-width: 100%; }
+  ::selection { background:#C87D4B; color:#FAF8F4; }
+  :focus-visible { outline: 2px solid #C87D4B; outline-offset: 3px; border-radius: 999px; }
+
+  /* Lenis */
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+  .lenis.lenis-stopped { overflow: hidden; }
+
+  /* ---------- Fluid type & spacing ---------- */
+  .t-display { font-size: clamp(2.05rem, 0.95rem + 5.1vw, 5.25rem); line-height: 1.02; letter-spacing: -0.025em; text-wrap: balance; }
+  .t-h2      { font-size: clamp(1.9rem, 1.2rem + 3.1vw, 3.75rem); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
+  .t-h3      { font-size: clamp(1.45rem, 1.15rem + 1.3vw, 2.4rem); line-height: 1.1; text-wrap: balance; }
+  .t-lead    { font-size: clamp(1rem, 0.94rem + 0.3vw, 1.2rem); line-height: 1.65; text-wrap: pretty; }
+  .t-eyebrow { font-size: clamp(.7rem, .66rem + .15vw, .8rem); letter-spacing: .22em; text-transform: uppercase; font-weight: 600; }
+  .section-y { padding-block: clamp(4.5rem, 3rem + 6vw, 9rem); }
+  .wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: clamp(1rem, 0.5rem + 2.5vw, 2rem); }
+  @media (min-width: 2400px) { .wrap { max-width: 92rem; } }
+  .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .pb-safe { padding-bottom: max(.75rem, env(safe-area-inset-bottom)); }
+
+  /* ---------- Text mask reveal (words wrapped by JS) ---------- */
+  .w  { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .06em .12em 0; margin: 0 -.06em -.12em 0; }
+  .wi { display: inline-block; will-change: transform; }
+
+  /* ---------- Decorative ---------- */
+  .tile-pattern {
+    background-color:#2B5B6C;
+    background-image:
+      radial-gradient(circle at 50% 50%, rgba(250,248,244,.18) 0 18%, transparent 19%),
+      linear-gradient(45deg, rgba(250,248,244,.10) 25%, transparent 25%, transparent 75%, rgba(250,248,244,.10) 75%),
+      linear-gradient(45deg, rgba(250,248,244,.10) 25%, transparent 25%, transparent 75%, rgba(250,248,244,.10) 75%);
+    background-size: 28px 28px; background-position: 0 0, 0 0, 14px 14px;
+  }
+  .blob-1 { border-radius: 58% 42% 46% 54% / 46% 52% 48% 54%; }
+  .blob-2 { border-radius: 42% 58% 60% 40% / 52% 40% 60% 48%; }
+  .arch   { border-radius: 999px 999px 2rem 2rem; }
+  .photo  { display:block; width:100%; height:100%; object-fit: cover; }
+  .ph     { overflow: hidden; isolation: isolate; } /* parallax frame */
+  .ph > img { will-change: transform; }
+
+  @keyframes sway { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+  .sway { transform-origin: top center; animation: sway 6s ease-in-out infinite; }
+
+  /* CSS marquee fallback (replaced by GSAP's kinetic marquee when it loads) */
+  @keyframes marquee { to { transform: translate3d(-50%,0,0); } }
+  .marquee-track { animation: marquee 38s linear infinite; }
+  .gsap-on .marquee-track { animation: none; }
+
+  @keyframes ping2 { 75%,100% { transform: scale(2.2); opacity: 0; } }
+  .pulse-dot::before { content:""; position:absolute; inset:0; border-radius:999px; background: currentColor; animation: ping2 1.6s cubic-bezier(0,0,.2,1) infinite; }
+
+  /* ---------- Tactile feedback ---------- */
+  /* Tactile feedback uses the individual `scale`/`translate` properties so it never fights GSAP's `transform` */
+  .tap { transition: scale .22s cubic-bezier(.2,.8,.2,1), translate .3s cubic-bezier(.2,.8,.2,1), background-color .25s, color .25s, border-color .25s, box-shadow .25s; }
+  .tap:active { scale: .97; }
+  @media (hover: hover) {
+    .lift:hover { translate: 0 -2px; box-shadow: 0 12px 28px -14px rgba(30,27,24,.45); }
+    .menu-card:hover { translate: 0 -4px; box-shadow: 0 22px 44px -26px rgba(30,27,24,.4); }
+    .menu-card:hover .card-img { transform: scale(1.06); }
+  }
+  .menu-card { transition: translate .35s cubic-bezier(.2,.8,.2,1), scale .25s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+  .menu-card:active { scale: .98; }
+  .menu-card.is-animating { transition: none !important; }
+  .card-img { transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+  .dotted-leader { flex:1; border-bottom: 1.5px dotted rgba(30,27,24,.25); margin: 0 .5rem .4rem; min-width: .75rem; }
+
+  /* ---------- Tabs with sliding pill ---------- */
+  .tab-btn { position: relative; z-index: 1; color: #1E1B18; transition: color .35s; }
+  .tab-btn[aria-selected="true"] { color: #FAF8F4; }
+  .tab-btn[aria-selected="true"] .tab-count { background:#C87D4B; color:#FAF8F4; }
+  #tab-pill { transition: transform .55s cubic-bezier(.65,0,.15,1), width .55s cubic-bezier(.65,0,.15,1); }
+
+  /* ---------- Navbar & drawer ---------- */
+  #navbar { transition: transform .5s cubic-bezier(.65,0,.15,1); }
+  #navbar.nav-hidden { transform: translateY(-140%); }
+  .burger span { display:block; height:2px; width:20px; background:currentColor; border-radius:2px; transition: transform .45s cubic-bezier(.65,0,.15,1), opacity .3s; }
+  .burger span + span { margin-top:5px; }
+  [aria-expanded="true"] .burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  [aria-expanded="true"] .burger span:nth-child(2) { opacity: 0; }
+  [aria-expanded="true"] .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  #drawer { visibility: hidden; opacity: 0; transition: opacity .45s ease, visibility 0s linear .45s; }
+  #drawer[data-open="true"] { visibility: visible; opacity: 1; transition: opacity .45s ease; }
+  #drawer .d-item { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity .5s ease, transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: 0s; }
+  #drawer[data-open="true"] .d-item { opacity: 1; transform: none; transition-delay: calc(.08s + var(--i) * .065s); }
+
+  #mobile-bar { transition: transform .5s cubic-bezier(.65,0,.15,1); }
+  body.drawer-open #mobile-bar { transform: translateY(130%); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sway, .marquee-track, .pulse-dot::before { animation: none !important; }
+    *, *::before, *::after { transition-duration: .01ms !important; }
+  }
+  [hidden] { display:none !important; }
+</style>
+</head>
+
+<body>
+<a href="#menu" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-espresso focus:text-oat focus:px-4 focus:py-3 focus:rounded-full">Skip to menu</a>
+
+<!-- ================= NAVBAR ================= -->
+<header id="navbar" class="fixed top-0 inset-x-0 z-50 pt-[max(.75rem,env(safe-area-inset-top))]">
+  <div class="wrap">
+    <nav class="flex items-center justify-between gap-3 rounded-full bg-oat/80 backdrop-blur-md border border-espresso/10 shadow-[0_8px_30px_-18px_rgba(30,27,24,.5)] pl-4 xs:pl-5 pr-1.5 py-1.5" aria-label="Main">
+      <a href="#top" class="tap flex flex-col justify-center leading-none min-h-12 shrink-0" aria-label="Josy Cafe — back to top">
+        <span class="font-serif text-[1.3rem] xs:text-[1.4rem] font-semibold tracking-tight">Josy <em class="font-normal text-tile">Cafe</em></span>
+        <span class="text-[9px] xs:text-[10px] uppercase tracking-[.22em] text-espresso/55 mt-1">Grey Lynn • Est. Auckland</span>
+      </a>
+      <ul class="hidden lg:flex items-center gap-1 text-sm font-medium text-espresso/80">
+        <li><a class="tap inline-flex items-center min-h-12 px-4 rounded-full hover:bg-sage hover:text-espresso" href="#menu">Menu Highlights</a></li>
+        <li><a class="tap inline-flex items-center min-h-12 px-4 rounded-full hover:bg-sage hover:text-espresso" href="#vibe">Our Vibe</a></li>
+        <li><a class="tap inline-flex items-center min-h-12 px-4 rounded-full hover:bg-sage hover:text-espresso" href="#reviews">Reviews</a></li>
+        <li><a class="tap inline-flex items-center min-h-12 px-4 rounded-full hover:bg-sage hover:text-espresso" href="#location">Location</a></li>
+      </ul>
+      <div class="flex items-center gap-1.5">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=135+Williamson+Avenue,+Grey+Lynn,+Auckland+1021,+New+Zealand" target="_blank" rel="noopener" class="tap lift magnetic hidden xl:inline-flex items-center gap-2 rounded-full border border-espresso/15 px-5 min-h-12 text-sm font-semibold hover:bg-sage">
+          <i data-lucide="navigation" class="w-4 h-4"></i> Get Directions
+        </a>
+        <a href="tel:+6493780604" class="tap lift magnetic hidden sm:inline-flex items-center gap-2 rounded-full bg-tile text-oat px-5 min-h-12 text-sm font-semibold hover:bg-espresso">
+          <i data-lucide="phone" class="w-4 h-4"></i> Call to Book
+        </a>
+        <button id="burger" type="button" class="tap lg:hidden grid place-items-center w-12 h-12 rounded-full bg-espresso text-oat" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+          <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= MOBILE DRAWER ================= -->
+<div id="drawer" class="fixed inset-0 z-40 bg-oat/80 backdrop-blur-xl lg:hidden" data-open="false" role="dialog" aria-modal="true" aria-label="Site menu" data-lenis-prevent>
+  <div class="h-full overflow-y-auto flex flex-col wrap pt-[calc(6.5rem+env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))]">
+    <p class="d-item status-badge inline-flex self-start items-center gap-2 rounded-full bg-sage border border-fern/15 px-4 py-2 text-[13px] font-semibold text-fern" style="--i:0"></p>
+    <nav class="mt-8" aria-label="Mobile">
+      <ul class="space-y-1">
+        <li class="d-item" style="--i:1"><a href="#menu" class="drawer-link tap flex items-baseline justify-between border-b border-espresso/10 py-4 min-h-12"><span class="font-serif" style="font-size:clamp(2rem,1.4rem + 4vw,3rem)">Menu Highlights</span><span class="text-sm text-espresso/40">01</span></a></li>
+        <li class="d-item" style="--i:2"><a href="#vibe" class="drawer-link tap flex items-baseline justify-between border-b border-espresso/10 py-4 min-h-12"><span class="font-serif" style="font-size:clamp(2rem,1.4rem + 4vw,3rem)">Our Vibe</span><span class="text-sm text-espresso/40">02</span></a></li>
+        <li class="d-item" style="--i:3"><a href="#reviews" class="drawer-link tap flex items-baseline justify-between border-b border-espresso/10 py-4 min-h-12"><span class="font-serif" style="font-size:clamp(2rem,1.4rem + 4vw,3rem)">Reviews</span><span class="text-sm text-espresso/40">03</span></a></li>
+        <li class="d-item" style="--i:4"><a href="#location" class="drawer-link tap flex items-baseline justify-between border-b border-espresso/10 py-4 min-h-12"><span class="font-serif" style="font-size:clamp(2rem,1.4rem + 4vw,3rem)">Location</span><span class="text-sm text-espresso/40">04</span></a></li>
+      </ul>
+    </nav>
+    <div class="mt-auto pt-10 grid gap-3">
+      <a href="tel:+6493780604" class="d-item tap flex items-center justify-center gap-2 rounded-full bg-tile text-oat min-h-14 py-4 font-semibold" style="--i:5"><i data-lucide="phone" class="w-5 h-5"></i> Call +64 9 378 0604</a>
+      <a href="https://www.google.com/maps/dir/?api=1&destination=135+Williamson+Avenue,+Grey+Lynn,+Auckland+1021,+New+Zealand" target="_blank" rel="noopener" class="d-item tap flex items-center justify-center gap-2 rounded-full bg-espresso text-oat min-h-14 py-4 font-semibold" style="--i:6"><i data-lucide="navigation" class="w-5 h-5"></i> Get Directions</a>
+      <p class="d-item text-center text-sm text-espresso/55 mt-2" style="--i:7">135 Williamson Ave, Grey Lynn • Open daily 7am – 4:30pm</p>
+    </div>
+  </div>
+</div>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="relative pt-[calc(6.5rem+env(safe-area-inset-top))] sm:pt-36 pb-14 lg:pb-24 overflow-hidden">
+  <svg class="sway absolute -top-2 left-[5%] w-14 lg:w-20 text-fern/70 hidden md:block" viewBox="0 0 80 200" fill="none" aria-hidden="true">
+    <path d="M40 0v70" stroke="currentColor" stroke-width="1.2"/><path d="M18 70h44l-6 22H24z" fill="#C87D4B" opacity=".85"/>
+    <g fill="currentColor"><ellipse cx="22" cy="104" rx="7" ry="4" transform="rotate(-30 22 104)"/><ellipse cx="58" cy="108" rx="7" ry="4" transform="rotate(30 58 108)"/><ellipse cx="26" cy="128" rx="6" ry="3.5" transform="rotate(-40 26 128)"/><ellipse cx="54" cy="134" rx="6" ry="3.5" transform="rotate(40 54 134)"/><ellipse cx="30" cy="156" rx="5" ry="3" transform="rotate(-50 30 156)"/><ellipse cx="50" cy="164" rx="5" ry="3" transform="rotate(50 50 164)"/><ellipse cx="40" cy="186" rx="4" ry="2.5"/></g>
+    <path d="M30 92c-6 30 0 60 10 96M50 92c6 30 0 60-10 96" stroke="currentColor" stroke-width="1"/>
+  </svg>
+
+  <div class="wrap grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+    <div class="lg:col-span-6 relative z-10 min-w-0">
+      <div class="flex flex-wrap gap-2">
+        <p class="hero-fade status-badge inline-flex items-center gap-2 rounded-full bg-espresso text-oat px-4 min-h-10 py-2 text-[12.5px] font-semibold" aria-live="polite">
+          <span class="relative inline-flex w-2 h-2 rounded-full bg-green-400 text-green-400 pulse-dot"></span> Open daily • 7:00 AM – 4:30 PM
+        </p>
+      </div>
+      <p class="hero-fade mt-3 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl sm:rounded-full bg-sage border border-fern/15 px-4 py-2 text-[12.5px] font-semibold text-fern">
+        <span><span class="text-amber">★</span> 4.6 Google (589 Reviews)</span>
+        <span class="opacity-40">•</span><span>4.9 Tripadvisor</span>
+        <span class="opacity-40">•</span><span class="inline-flex items-center gap-1"><i data-lucide="dog" class="w-3.5 h-3.5"></i> Dog-Friendly Courtyard</span>
+      </p>
+
+      <h1 class="split t-display font-serif font-medium mt-6" data-hero>
+        Where Grey Lynn gathers for great coffee, <em class="text-tile font-normal">Kiwi brunch</em> &amp; Vietnamese <span class="relative inline-block">soul.<svg class="absolute -bottom-[.12em] left-0 w-full h-[.2em] overflow-visible" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path id="underline" d="M2 8c30-6 60-7 116-2" stroke="#C87D4B" stroke-width="3.5" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>
+      </h1>
+      <p class="hero-fade t-lead mt-6 text-espresso/75 max-w-xl">
+        Your neighbourhood café on Williamson Avenue. Proper poached eggs and flat whites in the morning, then a fragrant bowl of Bun Cha or Chicken Phở at lunch. Bring the dog, grab a sunny seat outside and stay a while.
+      </p>
+      <div class="hero-fade mt-8 flex flex-col xs:flex-row gap-3">
+        <a href="#menu" class="tap lift magnetic inline-flex items-center justify-center gap-2 rounded-full bg-espresso text-oat px-7 min-h-14 font-semibold hover:bg-tile">
+          Explore the Menu <i data-lucide="arrow-down" class="w-4 h-4"></i>
+        </a>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=135+Williamson+Avenue,+Grey+Lynn,+Auckland+1021,+New+Zealand" target="_blank" rel="noopener" class="tap lift magnetic inline-flex items-center justify-center gap-2 rounded-full border-2 border-espresso/15 px-7 min-h-14 font-semibold hover:border-tile hover:text-tile">
+          <i data-lucide="map-pin" class="w-4 h-4"></i> Visit Us Today
+        </a>
+      </div>
+      <dl class="hero-fade mt-9 grid grid-cols-3 max-w-md divide-x divide-espresso/10 text-[13px] xs:text-sm">
+        <div class="pr-3 xs:pr-4"><dt class="text-espresso/55 text-[10px] xs:text-xs uppercase tracking-wider">Open daily</dt><dd class="font-semibold mt-1">7am – 4:30pm</dd></div>
+        <div class="px-3 xs:px-4"><dt class="text-espresso/55 text-[10px] xs:text-xs uppercase tracking-wider">Per person</dt><dd class="font-semibold mt-1">NZ$20–30</dd></div>
+        <div class="pl-3 xs:pl-4"><dt class="text-espresso/55 text-[10px] xs:text-xs uppercase tracking-wider">Diets</dt><dd class="font-semibold mt-1">Vegan &amp; Veg</dd></div>
+      </dl>
+    </div>
+
+    <!-- Hero collage: fixed aspect ratio = zero layout shift at every width -->
+    <div class="lg:col-span-6 relative w-full max-w-[34rem] mx-auto aspect-[5/6] lg:max-w-none">
+      <div class="hero-blob absolute inset-[6%] blob-1 tile-pattern opacity-90" aria-hidden="true"></div>
+      <figure class="hero-img ph absolute left-[2%] top-[2%] w-[54%] h-[78%] arch shadow-2xl ring-[6px] sm:ring-8 ring-oat" data-parallax="1.2">
+        <!-- REPLACE WITH JOSY CAFE PHOTO: Chicken Phở in speckled ceramic bowl (currently imagem_01.jpg) -->
+        <img class="photo" src="{{IMG01}}" alt="A steaming bowl of Chicken Phở with fresh herbs and lemon at Josy Cafe" width="243" height="406" fetchpriority="high">
+      </figure>
+      <figure class="hero-img ph absolute right-[2%] top-[8%] w-[41%] h-[48%] rounded-[1.75rem] shadow-xl ring-[6px] sm:ring-8 ring-oat" data-parallax="0.7">
+        <!-- REPLACE WITH JOSY CAFE PHOTO: Flat white with heart latte art (currently imagem_10.jpg) -->
+        <img class="photo" src="{{IMG10}}" alt="Flat white with heart latte art" width="243" height="304">
+      </figure>
+      <figure class="hero-img ph absolute right-[8%] bottom-[2%] w-[46%] h-[38%] blob-2 shadow-xl ring-[6px] sm:ring-8 ring-oat" data-parallax="1.6">
+        <!-- REPLACE WITH JOSY CAFE PHOTO: Eggs benedict brunch plate (currently imagem_05.jpg) -->
+        <img class="photo" src="{{IMG05}}" alt="Eggs benedict with bacon and sausages" width="243" height="203">
+      </figure>
+      <div class="hero-chip absolute left-0 bottom-[7%] bg-oat rounded-2xl shadow-lg px-3 py-2.5 xs:px-4 xs:py-3 flex items-center gap-3 border border-espresso/5">
+        <span class="grid place-items-center w-9 h-9 xs:w-10 xs:h-10 rounded-full bg-amber/15 text-amber"><i data-lucide="flame" class="w-5 h-5"></i></span>
+        <div class="leading-tight"><p class="text-[10px] xs:text-[11px] uppercase tracking-wider text-espresso/55">House favourite</p><p class="font-serif text-base xs:text-lg font-semibold">Bun Cha</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KINETIC MARQUEE ================= -->
+<div class="relative bg-espresso text-oat overflow-hidden py-5 sm:py-7" aria-label="House highlights: Flat White, Bun Cha, Grey Lynn, Dog-friendly courtyard, Chicken Phở, Kiwi brunch">
+  <div class="marquee-track flex w-max will-change-transform" aria-hidden="true">
+    <div class="marquee-set flex items-center shrink-0 font-serif uppercase tracking-[.04em] whitespace-nowrap" style="font-size:clamp(1.6rem,1rem + 3vw,3.5rem)">
+      <span class="px-[.45em]">Flat White</span><span class="text-amber">•</span>
+      <span class="px-[.45em] italic font-light">Bun Cha</span><span class="text-amber">•</span>
+      <span class="px-[.45em]">Grey Lynn</span><span class="text-amber">•</span>
+      <span class="px-[.45em] italic font-light">Dog-Friendly Courtyard</span><span class="text-amber">•</span>
+      <span class="px-[.45em]">Chicken Phở</span><span class="text-amber">•</span>
+      <span class="px-[.45em] italic font-light">Kiwi Brunch</span><span class="text-amber">•</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MENU ================= -->
+<section id="menu" class="section-y scroll-mt-24">
+  <div class="wrap">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div class="min-w-0">
+        <p class="reveal t-eyebrow text-amber">Menu Highlights</p>
+        <h2 class="split t-h2 font-serif font-medium mt-3 max-w-2xl">Brunch classics by morning, <em class="text-tile font-normal">Vietnamese favourites</em> by lunch.</h2>
+      </div>
+      <p class="reveal text-espresso/65 max-w-sm">A taste of what's on. The menu changes with the seasons, so ask the team what's fresh today.</p>
+    </div>
+
+    <!-- Swipeable tabs with sliding pill -->
+    <div class="reveal mt-9 -mx-4 sm:mx-0">
+      <div id="tab-scroller" class="overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-px-4 px-4 sm:px-0" data-lenis-prevent-horizontal>
+        <div role="tablist" aria-label="Menu categories" class="relative flex gap-1 w-max p-1 rounded-full bg-sage border border-espresso/5">
+          <span id="tab-pill" class="absolute left-0 top-1 bottom-1 rounded-full bg-espresso shadow-md" style="width:0" aria-hidden="true"></span>
+          <button role="tab" id="tab-fusion" aria-controls="panel" aria-selected="true" tabindex="0" data-cat="fusion" class="tab-btn tap snap-start inline-flex items-center gap-2 rounded-full px-4 sm:px-5 min-h-12 text-sm font-semibold whitespace-nowrap">
+            <i data-lucide="soup" class="w-4 h-4"></i> Vietnamese &amp; Asian Fusion <span class="tab-count text-[11px] rounded-full bg-oat px-2 py-0.5 transition-colors">10</span>
+          </button>
+          <button role="tab" id="tab-brunch" aria-controls="panel" aria-selected="false" tabindex="-1" data-cat="brunch" class="tab-btn tap snap-start inline-flex items-center gap-2 rounded-full px-4 sm:px-5 min-h-12 text-sm font-semibold whitespace-nowrap">
+            <i data-lucide="egg-fried" class="w-4 h-4"></i> All-Day Kiwi Brunch <span class="tab-count text-[11px] rounded-full bg-oat px-2 py-0.5 transition-colors">5</span>
+          </button>
+          <button role="tab" id="tab-coffee" aria-controls="panel" aria-selected="false" tabindex="-1" data-cat="coffee" class="tab-btn tap snap-start inline-flex items-center gap-2 rounded-full px-4 sm:px-5 min-h-12 text-sm font-semibold whitespace-nowrap">
+            <i data-lucide="coffee" class="w-4 h-4"></i> Specialty Coffee &amp; Plant-Based <span class="tab-count text-[11px] rounded-full bg-oat px-2 py-0.5 transition-colors">5</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <p id="tab-caption" class="mt-6 text-sm text-espresso/60" aria-live="polite">Lunch favourites — served from 11am</p>
+
+    <div id="panel" role="tabpanel" aria-labelledby="tab-fusion" class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 lg:grid-flow-dense gap-4 sm:gap-5 items-start lg:items-stretch">
+      <noscript><p class="col-span-full">Please enable JavaScript to browse the full menu, or call us on +64 9 378 0604.</p></noscript>
+    </div>
+
+    <p class="mt-8 text-xs text-espresso/50">GF = gluten-free option available. Please tell our team about any allergies when ordering. Prices in NZD and subject to change.</p>
+  </div>
+</section>
+
+<!-- ================= NEIGHBOURHOOD EXPERIENCE ================= -->
+<section id="vibe" class="section-y bg-sage scroll-mt-24 relative overflow-hidden">
+  <div class="wrap">
+    <div class="max-w-2xl">
+      <p class="reveal t-eyebrow text-fern">Our Vibe</p>
+      <h2 class="split t-h2 font-serif font-medium mt-3">The Neighbourhood Experience</h2>
+      <p class="reveal t-lead mt-4 text-espresso/70">Warm timber, trailing greenery, sunlight through big windows and that blue-and-white tiled counter. Come as you are.</p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 md:grid-cols-6 gap-4 sm:gap-5">
+      <article class="bento tap md:col-span-4 md:row-span-2 relative rounded-[2rem] overflow-hidden bg-espresso text-oat min-h-[28rem] md:min-h-[34rem] flex flex-col justify-end isolate">
+        <div class="ph absolute inset-0 -z-10" data-parallax="1.4">
+          <!-- REPLACE WITH JOSY CAFE PHOTO: Sunlit café interior with hanging plants (currently imagem_12.jpg) -->
+          <img class="photo opacity-75" src="{{IMG12}}" alt="Sunlit interior of Josy Cafe with timber tables, pendant lights and hanging plants" width="243" height="203" loading="lazy">
+        </div>
+        <div class="absolute inset-0 -z-10 bg-gradient-to-t from-espresso via-espresso/55 to-transparent"></div>
+        <div class="p-6 xs:p-7 sm:p-10">
+          <span class="inline-flex items-center gap-2 rounded-full bg-oat/15 backdrop-blur px-3 py-1.5 text-xs font-semibold uppercase tracking-wider"><i data-lucide="sunrise" class="w-3.5 h-3.5"></i> From 7am</span>
+          <h3 class="t-h3 font-serif font-medium mt-4">Morning Rituals &amp; Flat Whites</h3>
+          <p class="mt-3 text-oat/80 max-w-md">Silky microfoam, a balanced espresso and a barista who remembers your order. Start the day the Grey Lynn way, then linger over a second cup.</p>
+          <div class="mt-6 flex items-center gap-3">
+            <div class="w-16 aspect-square rounded-2xl overflow-hidden ring-2 ring-oat/30">
+              <!-- REPLACE WITH JOSY CAFE PHOTO: Flat white close-up (currently imagem_10.jpg) -->
+              <img class="photo" src="{{IMG10}}" alt="" width="243" height="304" loading="lazy">
+            </div>
+            <div class="w-16 aspect-square rounded-2xl overflow-hidden ring-2 ring-oat/30">
+              <!-- REPLACE WITH JOSY CAFE PHOTO: Mocha with marshmallow (currently imagem_04.jpg) -->
+              <img class="photo" src="{{IMG04}}" alt="" width="243" height="304" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="bento tap md:col-span-2 rounded-[2rem] bg-amber text-oat p-6 xs:p-7 relative overflow-hidden min-h-[15rem]">
+        <svg class="absolute -right-6 -bottom-6 w-40 h-40 text-oat/15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="9" r="2.2"/><circle cx="9.5" cy="5" r="2.2"/><circle cx="14.5" cy="5" r="2.2"/><circle cx="19" cy="9" r="2.2"/><path d="M12 10c-3.5 0-6.5 4.2-6.5 7.2 0 2 1.6 2.8 3.2 2.8 1.4 0 2.2-.8 3.3-.8s1.9.8 3.3.8c1.6 0 3.2-.8 3.2-2.8 0-3-3-7.2-6.5-7.2z"/></svg>
+        <span class="grid place-items-center w-12 h-12 rounded-2xl bg-oat/20"><i data-lucide="dog" class="w-6 h-6"></i></span>
+        <h3 class="font-serif text-2xl font-medium mt-5">Furry Friends Welcome</h3>
+        <p class="mt-2 text-oat/90 text-[15px] relative">Dog-friendly outdoor tables on Williamson Ave. Water bowls out, pats encouraged, walkies to Grey Lynn Park after.</p>
+      </article>
+
+      <article class="bento tap md:col-span-2 rounded-[2rem] bg-oat p-6 xs:p-7 border border-fern/15 relative overflow-hidden min-h-[15rem]">
+        <div class="flex items-start justify-between">
+          <span class="grid place-items-center w-12 h-12 rounded-2xl bg-fern/10 text-fern"><i data-lucide="leaf" class="w-6 h-6"></i></span>
+          <div class="w-20 aspect-square rounded-full overflow-hidden ring-4 ring-sage -mr-1 -mt-1">
+            <!-- REPLACE WITH JOSY CAFE PHOTO: Fresh noodle salad with herbs (currently imagem_08.jpg) -->
+            <img class="photo" src="{{IMG08}}" alt="" width="243" height="304" loading="lazy">
+          </div>
+        </div>
+        <h3 class="font-serif text-2xl font-medium mt-4">Fresh, Vibrant &amp; Inclusive</h3>
+        <p class="mt-2 text-espresso/70 text-[15px]">Plenty of vegan and vegetarian choices, gluten-free options and fresh herbs in almost everything we make.</p>
+        <div class="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
+          <span class="rounded-full bg-fern/10 text-fern px-3 py-1">Vegan</span>
+          <span class="rounded-full bg-fern/10 text-fern px-3 py-1">Vegetarian</span>
+          <span class="rounded-full bg-tile/10 text-tile px-3 py-1">GF Options</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WALL OF LOVE ================= -->
+<section id="reviews" class="section-y scroll-mt-24">
+  <div class="wrap">
+    <div class="grid lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-5 lg:sticky lg:top-28 min-w-0">
+        <p class="reveal t-eyebrow text-amber">Wall of Love</p>
+        <h2 class="split t-h2 font-serif font-medium mt-3">A neighbourhood favourite, <em class="text-tile font-normal">by popular vote.</em></h2>
+
+        <div class="mt-8 grid grid-cols-3 gap-2 xs:gap-3">
+          <a href="https://www.google.com/maps/search/?api=1&query=Josy+Cafe+135+Williamson+Avenue+Grey+Lynn+Auckland" target="_blank" rel="noopener" class="score tap lift rounded-2xl bg-sage p-3 xs:p-4 text-center min-h-12">
+            <p class="font-serif font-semibold" style="font-size:clamp(1.8rem,1.3rem + 2vw,2.6rem)"><span class="count" data-to="4.6">4.6</span></p>
+            <p class="text-amber text-xs xs:text-sm tracking-widest" aria-hidden="true">★★★★★</p>
+            <p class="text-xs font-semibold mt-1">Google</p>
+            <p class="text-[11px] text-espresso/55">589+ reviews</p>
+          </a>
+          <div class="score rounded-2xl bg-espresso text-oat p-3 xs:p-4 text-center">
+            <p class="font-serif font-semibold" style="font-size:clamp(1.8rem,1.3rem + 2vw,2.6rem)"><span class="count" data-to="4.9">4.9</span></p>
+            <p class="text-amber text-xs xs:text-sm tracking-widest" aria-hidden="true">★★★★★</p>
+            <p class="text-xs font-semibold mt-1">Tripadvisor</p>
+            <p class="text-[11px] text-oat/60">Top rated</p>
+          </div>
+          <a href="https://www.facebook.com/josycafegreylynn/" target="_blank" rel="noopener" class="score tap lift rounded-2xl bg-sage p-3 xs:p-4 text-center min-h-12">
+            <p class="font-serif font-semibold" style="font-size:clamp(1.8rem,1.3rem + 2vw,2.6rem)"><span class="count" data-to="4.8">4.8</span></p>
+            <p class="text-amber text-xs xs:text-sm tracking-widest" aria-hidden="true">★★★★★</p>
+            <p class="text-xs font-semibold mt-1">Facebook</p>
+            <p class="text-[11px] text-espresso/55">760+ followers</p>
+          </a>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Josy+Cafe+135+Williamson+Avenue+Grey+Lynn+Auckland" target="_blank" rel="noopener" class="reveal tap mt-4 inline-flex items-center gap-2 min-h-12 text-sm font-semibold text-tile hover:underline">Read all reviews on Google <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a>
+      </div>
+
+      <div class="lg:col-span-7 grid gap-4 sm:gap-5 min-w-0">
+        <!--
+          REPLACE WITH REAL REVIEWS: paste 3 genuine reviews (reviewer's first name + source)
+          copied from Josy Cafe's Google / Tripadvisor / Facebook pages, with permission.
+          The cards below summarise the themes guests praise most, without inventing quotes.
+        -->
+        <article class="review rounded-[1.75rem] bg-oat border border-espresso/10 p-6 xs:p-7 shadow-[0_10px_40px_-30px_rgba(30,27,24,.5)]">
+          <div class="flex items-center gap-4">
+            <div class="w-14 aspect-square rounded-2xl overflow-hidden shrink-0">
+              <!-- REPLACE WITH JOSY CAFE PHOTO: Bun Cha (currently imagem_08.jpg as placeholder) -->
+              <img class="photo" src="{{IMG08}}" alt="" width="243" height="304" loading="lazy">
+            </div>
+            <div class="min-w-0"><p class="text-[11px] xs:text-xs uppercase tracking-wider text-amber font-semibold">What guests rave about</p><h3 class="font-serif text-xl xs:text-2xl font-medium">The Bun Cha &amp; Duck Risotto</h3></div>
+          </div>
+          <p class="mt-4 text-espresso/75 leading-relaxed">The lunch menu is the one people come back for. Reviewers keep naming the Bun Cha as the house favourite and the Duck Risotto as a must-order, with generous portions and fresh herbs.</p>
+        </article>
+
+        <article class="review rounded-[1.75rem] bg-tile text-oat p-6 xs:p-7 md:ml-10">
+          <div class="flex items-center gap-4">
+            <div class="w-14 aspect-square rounded-2xl overflow-hidden shrink-0 ring-2 ring-oat/20">
+              <!-- REPLACE WITH JOSY CAFE PHOTO: Flat white (currently imagem_10.jpg) -->
+              <img class="photo" src="{{IMG10}}" alt="" width="243" height="304" loading="lazy">
+            </div>
+            <div class="min-w-0"><p class="text-[11px] xs:text-xs uppercase tracking-wider text-amber font-semibold">What guests rave about</p><h3 class="font-serif text-xl xs:text-2xl font-medium">A properly good flat white</h3></div>
+          </div>
+          <p class="mt-4 text-oat/85 leading-relaxed">Smooth, well-balanced and poured with care. Locals call it one of the reasons Josy is their daily coffee stop on Williamson Avenue.</p>
+        </article>
+
+        <article class="review rounded-[1.75rem] bg-sage p-6 xs:p-7">
+          <div class="flex items-center gap-4">
+            <span class="grid place-items-center w-14 aspect-square rounded-2xl bg-fern text-oat shrink-0"><i data-lucide="heart-handshake" class="w-6 h-6"></i></span>
+            <div class="min-w-0"><p class="text-[11px] xs:text-xs uppercase tracking-wider text-fern font-semibold">What guests rave about</p><h3 class="font-serif text-xl xs:text-2xl font-medium">Warm, welcoming hospitality</h3></div>
+          </div>
+          <p class="mt-4 text-espresso/75 leading-relaxed">Friendly, attentive staff who make regulars and first-timers (and their dogs) feel equally at home. It's a recurring theme across Google, Tripadvisor and Facebook.</p>
+        </article>
+      </div>
+    </div>
+
+    <!-- Photo strip -->
+    <div class="mt-14 sm:mt-20 grid grid-cols-3 sm:grid-cols-6 gap-2 xs:gap-3">
+      <!-- REPLACE WITH JOSY CAFE PHOTOS: gallery strip (currently imagem_02, 03, 06, 07, 09, 11) -->
+      <div class="gal aspect-square rounded-2xl overflow-hidden"><img class="photo" src="{{IMG02}}" alt="French toast with apple and nuts" width="243" height="174" loading="lazy"></div>
+      <div class="gal aspect-square rounded-2xl overflow-hidden"><img class="photo" src="{{IMG03}}" alt="Seafood spaghetti in a blue bowl" width="243" height="174" loading="lazy"></div>
+      <div class="gal aspect-square rounded-2xl overflow-hidden"><img class="photo" src="{{IMG06}}" alt="Big breakfast with scrambled eggs, potatoes and mushrooms" width="243" height="406" loading="lazy"></div>
+      <div class="gal aspect-square rounded-2xl overflow-hidden"><img class="photo" src="{{IMG07}}" alt="Banh Mi with fresh herbs" width="243" height="406" loading="lazy"></div>
+      <div class="gal aspect-square rounded-2xl overflow-hidden"><img class="photo" src="{{IMG09}}" alt="Scrambled eggs with sriracha on toast" width="243" height="304" loading="lazy"></div>
+      <div class="gal aspect-square rounded-2xl overflow-hidden"><img class="photo" src="{{IMG11}}" alt="Scrambled eggs with sausages" width="243" height="406" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FIND US ================= -->
+<section id="location" class="pb-16 sm:pb-20 scroll-mt-24">
+  <div class="wrap">
+    <div id="find-card" class="rounded-[2rem] sm:rounded-[2.25rem] bg-espresso text-oat overflow-hidden grid lg:grid-cols-2">
+      <div class="p-6 xs:p-8 sm:p-12 min-w-0">
+        <p class="t-eyebrow text-amber">Location</p>
+        <h2 class="split t-h2 font-serif font-medium mt-3">Find Us in Grey Lynn</h2>
+
+        <ul class="mt-8 space-y-6">
+          <li class="find-row flex gap-4">
+            <span class="grid place-items-center w-11 h-11 rounded-xl bg-oat/10 shrink-0"><i data-lucide="map-pin" class="w-5 h-5 text-amber"></i></span>
+            <div><p class="text-xs uppercase tracking-wider text-oat/50">Address</p>
+              <address class="not-italic font-medium mt-1">135 Williamson Avenue<br>Grey Lynn, Auckland 1021<br>New Zealand</address></div>
+          </li>
+          <li class="find-row flex gap-4">
+            <span class="grid place-items-center w-11 h-11 rounded-xl bg-oat/10 shrink-0"><i data-lucide="clock" class="w-5 h-5 text-amber"></i></span>
+            <div class="w-full min-w-0"><p class="text-xs uppercase tracking-wider text-oat/50">Opening hours</p>
+              <p class="font-medium mt-1 flex flex-wrap justify-between gap-x-4 max-w-xs"><span>Mon – Sun</span><span>7:00 AM – 4:30 PM</span></p>
+              <p class="text-sm text-oat/60 mt-1">Breakfast from opening • Lunch favourites from 11am</p>
+              <p class="status-badge mt-3 inline-flex items-center gap-2 text-xs font-semibold rounded-full bg-oat/10 px-3 py-1.5"></p>
+            </div>
+          </li>
+          <li class="find-row flex gap-4">
+            <span class="grid place-items-center w-11 h-11 rounded-xl bg-oat/10 shrink-0"><i data-lucide="phone" class="w-5 h-5 text-amber"></i></span>
+            <div><p class="text-xs uppercase tracking-wider text-oat/50">Phone</p>
+              <a href="tel:+6493780604" class="tap font-medium inline-flex items-center min-h-12 hover:text-amber text-lg">+64 9 378 0604</a></div>
+          </li>
+          <li class="find-row flex gap-4">
+            <span class="grid place-items-center w-11 h-11 rounded-xl bg-oat/10 shrink-0"><i data-lucide="wallet" class="w-5 h-5 text-amber"></i></span>
+            <div><p class="text-xs uppercase tracking-wider text-oat/50">Price range</p>
+              <p class="font-medium mt-1">NZ$20–30 per person</p></div>
+          </li>
+        </ul>
+
+        <div class="mt-10 flex flex-wrap gap-3">
+          <a href="https://www.google.com/maps/dir/?api=1&destination=135+Williamson+Avenue,+Grey+Lynn,+Auckland+1021,+New+Zealand" target="_blank" rel="noopener" class="tap lift magnetic inline-flex items-center gap-2 rounded-full bg-amber text-oat px-6 min-h-12 font-semibold hover:bg-oat hover:text-espresso">
+            <i data-lucide="navigation" class="w-4 h-4"></i> Open in Google Maps
+          </a>
+          <a href="https://www.facebook.com/josycafegreylynn/" target="_blank" rel="noopener" class="tap inline-flex items-center gap-2 rounded-full border border-oat/25 px-5 min-h-12 font-semibold hover:bg-oat/10" aria-label="Josy Cafe on Facebook">
+            <i data-lucide="facebook" class="w-4 h-4"></i> Facebook
+          </a>
+          <!-- REPLACE: add Josy Cafe's real Instagram profile URL -->
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="tap inline-flex items-center gap-2 rounded-full border border-oat/25 px-5 min-h-12 font-semibold hover:bg-oat/10" aria-label="Josy Cafe on Instagram">
+            <i data-lucide="instagram" class="w-4 h-4"></i> Instagram
+          </a>
+        </div>
+      </div>
+
+      <!-- Stylised neighbourhood map -->
+      <a href="https://www.google.com/maps/search/?api=1&query=135+Williamson+Avenue+Grey+Lynn+Auckland+1021" target="_blank" rel="noopener" class="tap relative block aspect-[5/4] lg:aspect-auto lg:min-h-full bg-sage group overflow-hidden" aria-label="Open map of Josy Cafe, 135 Williamson Avenue, in Google Maps">
+        <svg class="absolute inset-0 w-full h-full" viewBox="0 0 500 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="500" height="460" fill="#EBF0EC"/>
+          <g fill="#DDE5DF">
+            <rect x="20" y="20" width="130" height="110" rx="10"/><rect x="200" y="30" width="80" height="80" rx="10"/>
+            <rect x="320" y="200" width="150" height="90" rx="10"/><rect x="40" y="300" width="120" height="130" rx="10"/>
+            <rect x="200" y="330" width="90" height="100" rx="10"/><rect x="330" y="330" width="140" height="110" rx="10"/>
+          </g>
+          <path d="M310 30h160v140H360c-30 0-50-20-50-50z" fill="#3A5A40" opacity=".28"/>
+          <g fill="#3A5A40" opacity=".5"><circle cx="370" cy="70" r="9"/><circle cx="440" cy="60" r="8"/><circle cx="430" cy="140" r="9"/></g>
+          <text x="400" y="112" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#3A5A40">Lynn Park</text>
+          <path id="gnr" d="M-10 238 C 120 218, 220 188, 520 108" fill="none"/>
+          <path d="M-10 250 C 120 230, 220 200, 520 120" stroke="#FAF8F4" stroke-width="26" fill="none"/>
+          <path d="M-10 250 C 120 230, 220 200, 520 120" stroke="#C87D4B" stroke-width="2" stroke-dasharray="10 10" fill="none" opacity=".6"/>
+          <text font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#1E1B18" opacity=".6"><textPath href="#gnr" startOffset="8%">Great North Rd</textPath></text>
+          <path id="wa" d="M184 -10 C 204 120, 214 240, 314 470" fill="none"/>
+          <path d="M170 -10 C 190 120, 200 240, 300 470" stroke="#FAF8F4" stroke-width="22" fill="none"/>
+          <text font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#2B5B6C"><textPath href="#wa" startOffset="64%">Williamson Ave</textPath></text>
+          <path d="M0 160 H170 M220 300 H520 M0 280 C80 280 120 290 205 290" stroke="#FAF8F4" stroke-width="10" fill="none"/>
+        </svg>
+        <div class="map-pin absolute left-[41%] top-[56%] -translate-x-1/2 -translate-y-full flex flex-col items-center">
+          <div class="rounded-2xl bg-espresso text-oat px-4 py-2.5 shadow-xl text-center transition-transform duration-500 group-hover:-translate-y-1">
+            <p class="font-serif text-lg font-semibold leading-none">Josy Cafe</p>
+            <p class="text-[11px] text-oat/70 mt-1">135 Williamson Ave</p>
+          </div>
+          <div class="w-3 h-3 bg-espresso rotate-45 -mt-1.5"></div>
+          <span class="relative mt-1 flex h-4 w-4"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber opacity-60"></span><span class="relative inline-flex rounded-full h-4 w-4 bg-amber ring-4 ring-oat"></span></span>
+        </div>
+        <span class="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-oat text-espresso px-3 py-1.5 text-xs font-semibold shadow">Open map <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="border-t border-espresso/10 pt-10 pb-[calc(7rem+env(safe-area-inset-bottom))] md:pb-10">
+  <div class="wrap flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-espresso/60 text-center md:text-left">
+    <p class="font-serif text-lg text-espresso">Josy <em class="text-tile">Cafe</em> <span class="text-sm font-sans text-espresso/50">— Grey Lynn, Tāmaki Makaurau</span></p>
+    <p>135 Williamson Avenue • Open daily till 4:30 PM • <a class="tap inline-flex items-center min-h-12 hover:text-tile" href="tel:+6493780604">+64 9 378 0604</a></p>
+    <p>© <span id="year">2026</span> Josy Cafe</p>
+  </div>
+</footer>
+
+<!-- ================= MOBILE QUICK-ACTION BAR ================= -->
+<div id="mobile-bar" class="md:hidden fixed bottom-0 inset-x-0 z-50 px-3 pt-2 pb-safe pointer-events-none">
+  <nav class="pointer-events-auto mx-auto max-w-md grid grid-cols-3 gap-1 rounded-[1.75rem] bg-espresso/75 backdrop-blur-xl backdrop-saturate-150 border border-oat/10 p-1.5 shadow-[0_18px_40px_-12px_rgba(30,27,24,.6)]" aria-label="Quick actions">
+    <a href="#menu" class="tap flex flex-col items-center justify-center gap-1 rounded-[1.35rem] min-h-14 text-oat text-[12px] font-semibold active:bg-oat/10">
+      <i data-lucide="utensils" class="w-5 h-5"></i> Menu
+    </a>
+    <a href="tel:+6493780604" class="tap flex flex-col items-center justify-center gap-1 rounded-[1.35rem] min-h-14 bg-amber text-oat text-[12px] font-semibold">
+      <i data-lucide="phone" class="w-5 h-5"></i> Call
+    </a>
+    <a href="https://www.google.com/maps/dir/?api=1&destination=135+Williamson+Avenue,+Grey+Lynn,+Auckland+1021,+New+Zealand" target="_blank" rel="noopener" class="tap flex flex-col items-center justify-center gap-1 rounded-[1.35rem] min-h-14 text-oat text-[12px] font-semibold active:bg-oat/10">
+      <i data-lucide="navigation" class="w-5 h-5"></i> Directions
+    </a>
+  </nav>
+</div>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+
+<script>
+(() => {
+'use strict';
+const $  = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const hasGSAP = typeof window.gsap !== 'undefined';
+const hasST   = hasGSAP && typeof window.ScrollTrigger !== 'undefined';
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (hasST) gsap.registerPlugin(ScrollTrigger);
+if (hasGSAP) document.documentElement.classList.add('gsap-on');
+
+/* =========================================================
+   MENU DATA (prices are placeholders: confirm with Josy Cafe)
+   ========================================================= */
+const MENU = {
+  fusion: { caption: 'Lunch favourites — served from 11am', items: [
+    { name: 'Bun Cha', desc: 'Chargrilled lemongrass pork, vermicelli, fresh herbs, pickles & nước chấm dipping sauce.', price: '27.50', tags: ['House Favourite','Most Ordered','GF Option'], img: '{{IMG08}}', note: 'placeholder photo: noodles (imagem_08)' },
+    { name: 'Chicken Phở', desc: 'Slow-simmered aromatic broth, rice noodles, poached chicken, spring onion, lemon & herbs.', price: '24.00', tags: ['GF Option'], img: '{{IMG01}}' },
+    { name: 'Banh Mi', desc: 'Crusty roll, pâté, roast pork or chicken, pickled carrot & daikon, coriander, chilli.', price: '22.00', tags: ['Vegan Option'], img: '{{IMG07}}' },
+    { name: 'Seafood Bowl', desc: 'Prawns & market fish in a tomato-chilli sauce with spaghetti, herbs & garlic bread.', price: '28.00', tags: [], img: '{{IMG03}}' },
+    { name: 'Duck Risotto', desc: 'Creamy arborio, tender duck, mushrooms, parmesan & a hint of five-spice.', price: '29.00', tags: ['Most Ordered'] },
+    { name: 'Caramelised Pork Belly', desc: 'Sticky, slow-braised pork belly with jasmine rice, greens & a soft egg.', price: '28.50', tags: ['GF Option'] },
+    { name: 'Warm Vietnamese Chicken Salad', desc: 'Grilled chicken, cabbage, carrot, mint, crushed peanuts & lime-chilli dressing.', price: '25.00', tags: ['GF Option'] },
+    { name: 'Thai Beef Salad', desc: 'Seared beef, cucumber, red onion, herbs, toasted rice & a punchy nam jim.', price: '26.50', tags: ['GF Option'] },
+    { name: 'Pad Thai Noodles', desc: 'Wok-tossed rice noodles, egg, bean sprouts, carrot, peanuts & tamarind.', price: '25.50', tags: ['Vegetarian Option'] },
+    { name: 'Steak with Mushroom Sauce', desc: 'Grilled sirloin, creamy mushroom sauce, roast potatoes & seasonal greens.', price: '29.00', tags: ['GF Option'] },
+  ]},
+  brunch: { caption: 'All-day Kiwi brunch — from 7am till close', items: [
+    { name: 'Poached Eggs & Toast', desc: 'Free-range eggs on toasted sourdough. Add bacon, hollandaise or smoked salmon.', price: '22.00', tags: ['Vegetarian','GF Option'], img: '{{IMG05}}' },
+    { name: 'Breakfast Sandwich', desc: 'Scrambled eggs, bacon, cheese & tomato relish on toasted bread.', price: '22.50', tags: ['Most Ordered'], img: '{{IMG09}}' },
+    { name: 'Orange Pancakes', desc: 'Citrus pancakes, orange syrup, whipped mascarpone & toasted nuts.', price: '24.50', tags: ['Vegetarian'], img: '{{IMG02}}', note: 'placeholder photo: french toast (imagem_02)' },
+    { name: 'Zucchini & Corn Fritters', desc: 'Golden fritters, rocket, avocado, tomato relish & a poached egg.', price: '24.50', tags: ['Vegetarian','GF Option'] },
+    { name: 'Pancakes & Fresh Fruit Salad', desc: 'Fluffy stack with seasonal fruit, yoghurt, maple syrup & berry compote.', price: '24.00', tags: ['Vegetarian'] },
+  ]},
+  coffee: { caption: 'Specialty coffee & plant-based — all day', items: [
+    { name: 'Signature Flat White', desc: 'Double shot, velvety microfoam, poured with love. Oat, almond & soy available.', price: '5.80', tags: ['Most Ordered','Vegan Option'], img: '{{IMG10}}' },
+    { name: 'Long Black', desc: 'Double espresso over hot water. Clean, bright and bold.', price: '5.50', tags: ['Vegan'] },
+    { name: 'Iced Latte', desc: 'Espresso over ice and cold milk. Add vanilla or caramel.', price: '7.00', tags: ['Vegan Option'] },
+    { name: 'Espresso', desc: 'A short, rich double shot from our house blend.', price: '5.50', tags: ['Vegan'] },
+    { name: 'Nourishing Vegan Bowl', desc: 'Grains, roasted veg, greens, avocado, pickles, seeds & tahini dressing.', price: '25.00', tags: ['Vegan','GF Option'] },
+  ]},
+};
+
+const tagStyle = t => /vegan|vegetarian/i.test(t) ? 'bg-fern/10 text-fern' : /most|favourite/i.test(t) ? 'bg-amber/15 text-amber' : 'bg-tile/10 text-tile';
+const cardHTML = (item, span) => {
+  const tags = item.tags.map(t => `<span class="rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${tagStyle(t)}">${t}</span>`).join('');
+  const media = item.img
+    ? `<div class="relative aspect-[4/3] overflow-hidden bg-sage">
+         <!-- REPLACE WITH JOSY CAFE PHOTO: ${item.name}${item.note ? ' — ' + item.note : ''} -->
+         <img class="photo card-img" src="${item.img}" alt="${item.name} at Josy Cafe" width="243" height="182" loading="lazy">
+       </div>`
+    : `<div class="h-2 tile-pattern"></div>`;
+  return `<article class="menu-card ${span ? 'lg:row-span-2' : ''} flex flex-col rounded-[1.5rem] bg-oat border border-espresso/10 overflow-hidden">
+      ${media}
+      <div class="p-5 flex flex-col flex-1">
+        <div class="flex items-end">
+          <h3 class="font-serif text-xl font-medium leading-tight min-w-0">${item.name}</h3>
+          <span class="dotted-leader" aria-hidden="true"></span>
+          <p class="font-semibold text-tile whitespace-nowrap"><span class="text-xs text-espresso/50 font-medium">NZ$</span> ${item.price}</p>
+        </div>
+        <p class="mt-2 text-sm text-espresso/65 leading-relaxed flex-1">${item.desc}</p>
+        ${tags ? `<div class="mt-4 flex flex-wrap gap-1.5">${tags}</div>` : ''}
+      </div>
+    </article>`;
+};
+
+/* =========================================================
+   LIVE OPEN STATUS (Pacific/Auckland)
+   ========================================================= */
+const OPEN = 7 * 60, CLOSE = 16 * 60 + 30;
+function aucklandMinutes() {
+  const p = new Intl.DateTimeFormat('en-NZ', { timeZone: 'Pacific/Auckland', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+  return (+p.find(x => x.type === 'hour').value % 24) * 60 + +p.find(x => x.type === 'minute').value;
+}
+function renderStatus() {
+  let mins;
+  try { mins = aucklandMinutes(); } catch (e) { return; }
+  let dot, label;
+  if (mins >= OPEN && mins < CLOSE) {
+    const left = CLOSE - mins;
+    dot = left <= 30 ? 'bg-amber text-amber' : 'bg-green-400 text-green-400';
+    label = left <= 30 ? `Closing Soon in Grey Lynn • ${left} min left` : 'Open Now in Grey Lynn • Closes at 4:30 PM';
+  } else {
+    dot = 'bg-amber text-amber';
+    label = mins < OPEN ? 'Opens Today • 7:00 AM' : 'Opens Tomorrow • 7:00 AM';
+  }
+  $$('.status-badge').forEach(el => {
+    el.innerHTML = `<span class="relative inline-flex w-2 h-2 rounded-full ${dot} pulse-dot"></span><span>${label}</span>`;
+  });
+}
+renderStatus();
+setInterval(renderStatus, 30000);
+
+/* =========================================================
+   ICONS
+   ========================================================= */
+const drawIcons = () => window.lucide && lucide.createIcons();
+
+/* =========================================================
+   SPLIT HEADINGS INTO MASKED WORDS (keeps inner markup)
+   ========================================================= */
+function splitWords(el) {
+  const walk = node => {
+    [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+          const o = document.createElement('span'); o.className = 'w';
+          const i = document.createElement('span'); i.className = 'wi'; i.textContent = part;
+          o.appendChild(i); frag.appendChild(o);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && n.tagName.toLowerCase() !== 'svg') walk(n);
+    });
+  };
+  el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+  walk(el);
+  $$('.w', el).forEach(w => w.setAttribute('aria-hidden', 'true'));
+}
+if (hasGSAP && !reduceMotion) $$('.split').forEach(splitWords);
+/* Marquee: duplicate the set once so the loop is seamless (CSS fallback uses it too) */
+{ const set = $('.marquee-set'); set.parentNode.appendChild(set.cloneNode(true)); }
+
+/* =========================================================
+   LENIS SMOOTH SCROLL  (synced with ScrollTrigger)
+   ========================================================= */
+let lenis = null;
+if (window.Lenis && hasST && !reduceMotion) {
+  lenis = new Lenis({
+    duration: 1.15,
+    easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    syncTouch: true,          // buttery on touch screens too
+    syncTouchLerp: 0.085,
+    touchInertiaMultiplier: 30,
+  });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+}
+const scrollToTarget = (target) => {
+  const el = typeof target === 'string' ? $(target) : target;
+  if (!el) return;
+  if (lenis) lenis.scrollTo(el, { offset: -84, duration: 1.4 });
+  else el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+};
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const id = a.getAttribute('href');
+  if (id.length < 2 || !$(id)) return;
+  e.preventDefault();
+  closeDrawer();
+  scrollToTarget(id === '#top' ? document.body : id);
+}));
+
+/* =========================================================
+   MOBILE DRAWER
+   ========================================================= */
+const drawer = $('#drawer'), burger = $('#burger');
+function openDrawer() {
+  drawer.dataset.open = 'true'; burger.setAttribute('aria-expanded', 'true'); burger.setAttribute('aria-label', 'Close menu');
+  document.body.classList.add('drawer-open');
+  $('#navbar').classList.remove('nav-hidden');
+  lenis ? lenis.stop() : (document.documentElement.style.overflow = 'hidden');
+  setTimeout(() => $('.drawer-link', drawer)?.focus({ preventScroll: true }), 350);
+}
+function closeDrawer() {
+  if (drawer.dataset.open !== 'true') return;
+  drawer.dataset.open = 'false'; burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', 'Open menu');
+  document.body.classList.remove('drawer-open');
+  lenis ? lenis.start() : (document.documentElement.style.overflow = '');
+}
+burger.addEventListener('click', () => drawer.dataset.open === 'true' ? closeDrawer() : openDrawer());
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDrawer(); burger.focus(); } });
+matchMedia('(min-width: 1024px)').addEventListener('change', e => e.matches && closeDrawer());
+
+/* =========================================================
+   MENU TABS + SLIDING PILL
+   ========================================================= */
+const panel = $('#panel'), caption = $('#tab-caption'), pill = $('#tab-pill'), scroller = $('#tab-scroller');
+const tabs = $$('[role="tab"]');
+let currentCat = 'fusion', switching = false;
+
+function movePill(tab, instant) {
+  if (instant) pill.style.transition = 'none';
+  pill.style.width = tab.offsetWidth + 'px';
+  pill.style.transform = `translate3d(${tab.offsetLeft}px,0,0)`;
+  if (instant) { pill.offsetWidth; pill.style.transition = ''; }
+  // keep the active tab in view on small screens
+  const target = tab.offsetLeft - (scroller.clientWidth - tab.offsetWidth) / 2;
+  scroller.scrollTo({ left: Math.max(0, target), behavior: instant ? 'auto' : 'smooth' });
+}
+
+function animateCards() {
+  if (!hasGSAP || reduceMotion) return;
+  const cards = [...panel.children];
+  cards.forEach(c => c.classList.add('is-animating'));
+  gsap.fromTo(cards,
+    { y: 40, opacity: 0, clipPath: 'inset(12% 0% 0% 0% round 1.5rem)' },
+    { y: 0, opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 1.5rem)', duration: .85, stagger: .055, ease: 'power4.out', overwrite: true,
+      onComplete: () => { gsap.set(cards, { clearProps: 'transform,translate,rotate,scale,opacity,clipPath' }); cards.forEach(c => c.classList.remove('is-animating')); } });
+}
+
+function renderMenu(cat, animate) {
+  // Photo cards that don't fill a full row of 3 span two rows on desktop → no gaps, no stretched text cards
+  const items = MENU[cat].items, photos = items.filter(i => i.img), leftover = photos.slice(photos.length - (photos.length % 3));
+  panel.innerHTML = items.map(i => cardHTML(i, photos.length % 3 && leftover.includes(i))).join('');
+  caption.textContent = MENU[cat].caption;
+  panel.setAttribute('aria-labelledby', 'tab-' + cat);
+  if (animate) animateCards();
+  if (hasST) ScrollTrigger.refresh();
+}
+
+function selectTab(tab) {
+  const cat = tab.dataset.cat;
+  if (cat === currentCat || switching) return;
+  tabs.forEach(t => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+  movePill(tab);
+  currentCat = cat;
+  if (hasGSAP && !reduceMotion && panel.children.length) {
+    switching = true;
+    // lock height to avoid page jump while cards swap (zero CLS)
+    panel.style.minHeight = panel.offsetHeight + 'px';
+    gsap.to(panel.children, { y: -16, opacity: 0, duration: .25, stagger: .02, ease: 'power2.in', onComplete: () => {
+      renderMenu(cat, true);
+      switching = false;
+      gsap.delayedCall(.9, () => { panel.style.minHeight = ''; });
+    }});
+  } else renderMenu(cat, false);
+}
+
+tabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => selectTab(tab));
+  tab.addEventListener('keydown', e => {
+    if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return;
+    e.preventDefault();
+    const n = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+    tabs[n].focus(); selectTab(tabs[n]);
+  });
+});
+renderMenu('fusion', false);
+const syncPill = () => movePill(tabs.find(t => t.getAttribute('aria-selected') === 'true'), true);
+syncPill();
+addEventListener('resize', syncPill);
+document.fonts && document.fonts.ready.then(() => { syncPill(); hasST && ScrollTrigger.refresh(); });
+
+/* =========================================================
+   NAVBAR hide on scroll down / show on scroll up
+   ========================================================= */
+if (hasST) {
+  ScrollTrigger.create({
+    start: 'top -120', end: 'max',
+    onUpdate: self => {
+      if (document.body.classList.contains('drawer-open')) return;
+      $('#navbar').classList.toggle('nav-hidden', self.direction === 1 && self.scroll() > 300);
+    },
+    onLeaveBack: () => $('#navbar').classList.remove('nav-hidden'),
+  });
+}
+
+/* =========================================================
+   CINEMATIC CHOREOGRAPHY — same richness on mobile & desktop
+   (only transform / opacity / clip-path → GPU, 60fps)
+   ========================================================= */
+if (hasGSAP && !reduceMotion) {
+  const mm = gsap.matchMedia();
+  mm.add({ isDesktop: '(min-width: 768px)', isMobile: '(max-width: 767px)', finePointer: '(pointer: fine)' }, ctx => {
+    const { isDesktop, finePointer } = ctx.conditions;
+    const cleanups = [];
+    const dist = isDesktop ? 1 : .7;   // slightly shorter travel on phones, same choreography
+
+    /* --- Hero intro timeline --- */
+    const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+    tl.from('#navbar nav', { yPercent: -120, opacity: 0, duration: 1 })
+      .from('.hero-fade', { y: 26 * dist, opacity: 0, duration: 1, stagger: .09 }, .15)
+      .from('[data-hero] .wi', { yPercent: 115, rotate: 4, duration: 1.25, stagger: .045 }, .25)
+      .fromTo('#underline', { strokeDasharray: 140, strokeDashoffset: 140 }, { strokeDashoffset: 0, duration: 1.1, ease: 'power3.inOut' }, '-=.55')
+      .from('.hero-blob', { scale: .6, rotate: -20, opacity: 0, duration: 1.6, ease: 'expo.out' }, .2)
+      .from('.hero-img', { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.35, stagger: .14, ease: 'expo.inOut', clearProps: 'clipPath' }, .3)
+      .from('.hero-img img', { scale: 1.45, duration: 1.8, stagger: .14, ease: 'expo.out' }, .55)
+      .from('.hero-chip', { y: 30, scale: .85, opacity: 0, duration: .9, ease: 'back.out(1.7)' }, '-=1')
+      .from('#mobile-bar nav', { yPercent: 160, duration: 1, ease: 'expo.out' }, .9);
+
+    if (!hasST) return;
+
+    /* --- Masked heading reveals --- */
+    $$('.split:not([data-hero])').forEach(h => {
+      gsap.from($$('.wi', h), { yPercent: 115, rotate: 3, duration: 1.15, stagger: .04, ease: 'power4.out',
+        scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
+    });
+
+    /* --- Generic fade-ups --- */
+    $$('.reveal').forEach(el => gsap.from(el, { y: 30 * dist, opacity: 0, duration: 1, ease: 'power3.out', clearProps: 'transform,opacity',
+      scrollTrigger: { trigger: el, start: 'top 90%', once: true } }));
+
+    /* --- Parallax on hero + bento photos (scrubbed) --- */
+    $$('[data-parallax]').forEach(frame => {
+      const img = $('img', frame), k = parseFloat(frame.dataset.parallax) || 1;
+      gsap.set(img, { scale: 1 + .12 * k * (isDesktop ? 1 : .8) + .05 });
+      gsap.fromTo(img, { yPercent: -5 * k * dist }, { yPercent: 5 * k * dist, ease: 'none',
+        scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+    // whole hero collage drifts a touch slower than the page
+    gsap.to('.hero-blob', { yPercent: 10, rotate: 8, ease: 'none', scrollTrigger: { trigger: '.hero-blob', start: 'top top', end: 'bottom top', scrub: true } });
+
+    /* --- Kinetic marquee: constant drift, accelerates & reverses with scroll velocity --- */
+    const track = $('.marquee-track');
+    const loop = gsap.to(track, { xPercent: -50, duration: isDesktop ? 34 : 24, ease: 'none', repeat: -1 });
+    let dir = 1;
+    ScrollTrigger.create({ start: 0, end: 'max', onUpdate: self => {
+      const v = self.getVelocity();
+      if (self.direction !== dir) dir = self.direction;
+      gsap.to(loop, { timeScale: dir * (1 + Math.min(Math.abs(v) / 450, 5)), duration: .25, overwrite: true });
+      gsap.to(loop, { timeScale: dir, duration: 1.2, delay: .25, ease: 'power2.out', overwrite: false });
+    }});
+
+    /* --- Menu cards on first view --- */
+    ScrollTrigger.create({ trigger: '#panel', start: 'top 88%', once: true, onEnter: () => animateCards() });
+
+    /* --- Bento: clip-path iris reveal --- */
+    gsap.from('.bento', { clipPath: 'inset(18% 10% 18% 10% round 2rem)', opacity: 0, y: 40 * dist, duration: 1.3, stagger: .12, ease: 'expo.out', clearProps: 'clipPath,transform,opacity',
+      scrollTrigger: { trigger: '#vibe .bento', start: 'top 85%', once: true } });
+
+    /* --- Reviews & score tiles --- */
+    gsap.from('.score', { y: 30 * dist, opacity: 0, scale: .92, duration: .9, stagger: .1, ease: 'back.out(1.6)', clearProps: 'transform,opacity',
+      scrollTrigger: { trigger: '.score', start: 'top 90%', once: true } });
+    $$('.count').forEach(c => {
+      const to = parseFloat(c.dataset.to), o = { v: 0 };
+      gsap.to(o, { v: to, duration: 1.6, ease: 'power3.out', onUpdate: () => c.textContent = o.v.toFixed(1),
+        scrollTrigger: { trigger: c, start: 'top 92%', once: true } });
+    });
+    $$('.review').forEach((r, i) => gsap.from(r, { x: (i % 2 ? -40 : 40) * dist, y: 20, opacity: 0, duration: 1.1, ease: 'power4.out', clearProps: 'transform,opacity',
+      scrollTrigger: { trigger: r, start: 'top 90%', once: true } }));
+
+    /* --- Gallery: staggered curtain reveal --- */
+    gsap.from('.gal', { clipPath: 'inset(100% 0% 0% 0% round 1rem)', duration: 1.1, stagger: .08, ease: 'expo.inOut', clearProps: 'clipPath',
+      scrollTrigger: { trigger: '.gal', start: 'top 92%', once: true } });
+    gsap.from('.gal img', { scale: 1.35, duration: 1.6, stagger: .08, ease: 'expo.out',
+      scrollTrigger: { trigger: '.gal', start: 'top 92%', once: true } });
+
+    /* --- Location card --- */
+    gsap.from('#find-card', { clipPath: 'inset(8% 6% 8% 6% round 2.25rem)', y: 40 * dist, duration: 1.3, ease: 'expo.out', clearProps: 'clipPath',
+      scrollTrigger: { trigger: '#find-card', start: 'top 88%', once: true } });
+    gsap.from('.find-row', { x: -24 * dist, opacity: 0, duration: .8, stagger: .08, ease: 'power3.out',
+      scrollTrigger: { trigger: '#find-card', start: 'top 75%', once: true } });
+    gsap.from('.map-pin', { y: -60, opacity: 0, duration: 1.1, ease: 'bounce.out',
+      scrollTrigger: { trigger: '.map-pin', start: 'top 85%', once: true } });
+
+    /* --- Magnetic buttons (mouse only) --- */
+    if (finePointer) {
+      $$('.magnetic').forEach(btn => {
+        const xTo = gsap.quickTo(btn, 'x', { duration: .5, ease: 'power3.out' });
+        const yTo = gsap.quickTo(btn, 'y', { duration: .5, ease: 'power3.out' });
+        const move = e => { const r = btn.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * .25); yTo((e.clientY - r.top - r.height / 2) * .35); };
+        const leave = () => { xTo(0); yTo(0); };
+        btn.addEventListener('mousemove', move); btn.addEventListener('mouseleave', leave);
+        cleanups.push(() => { btn.removeEventListener('mousemove', move); btn.removeEventListener('mouseleave', leave); });
+      });
+    }
+    return () => cleanups.forEach(f => f());
+  });
+
+  /* Safety net: never leave above-the-fold content invisible if a CDN is slow */
+  setTimeout(() => {
+    $$('.hero-fade, .hero-img, .hero-chip, .hero-blob, [data-hero] .wi, #navbar nav, #mobile-bar nav').forEach(el => {
+      if (parseFloat(getComputedStyle(el).opacity) < .05) gsap.set(el, { clearProps: 'all' });
+    });
+  }, 4000);
+}
+
+drawIcons();
+$('#year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
